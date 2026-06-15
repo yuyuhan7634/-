@@ -18,10 +18,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * 住户服务（住户信息管理 + 房租账单管理）
- * 敏感字段（ownerName, department）写入数据库前 AES 加密，读取后解密。
- */
 @Service
 public class ResidentService {
 
@@ -34,8 +30,6 @@ public class ResidentService {
     @Autowired
     private HouseMapper houseMapper;
 
-    // ================== 加解密工具方法 ==================
-
     /** 写入前加密敏感字段 */
     private void encryptResident(Resident r) {
         if (r == null) return;
@@ -43,14 +37,11 @@ public class ResidentService {
         r.setDepartment(AesUtil.encrypt(r.getDepartment()));
     }
 
-    /** 读取后解密敏感字段 */
     private void decryptResident(Resident r) {
         if (r == null) return;
         r.setOwnerName(AesUtil.decrypt(r.getOwnerName()));
         r.setDepartment(AesUtil.decrypt(r.getDepartment()));
     }
-
-    // ================== 住户管理 ==================
 
     @Cacheable(value = "residents", key = "'all'")
     public List<Resident> getAllResidents() {
@@ -82,9 +73,7 @@ public class ResidentService {
         decryptResident(resident);
     }
 
-    /**
-     * 更新住户个人信息（部门、职称、家庭人口），并重新计算住房分数
-     */
+    //更新住户个人信息（部门、职称、家庭人口），并重新计算住房分数
     @CacheEvict(value = "residents", allEntries = true)
     @Transactional(rollbackFor = Exception.class)
     public Resident updateResidentInfo(String ownerName, String department, String title, Integer familySize) {

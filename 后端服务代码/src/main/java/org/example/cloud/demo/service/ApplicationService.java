@@ -26,11 +26,6 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
-/**
- * 申请单服务（分房/调房/退房业务逻辑）
- *
- * 纯 MyBatis-Plus 方式，所有查询使用 BaseMapper + QueryWrapper，无需 XML。
- */
 @Slf4j
 @Service
 public class ApplicationService {
@@ -60,8 +55,7 @@ public class ApplicationService {
     @Autowired
     private TransactionTemplate transactionTemplate;
 
-    // ================== 基础查询（带 Redis 缓存） ==================
-
+    // ================== 基础查询 ==================
     @Cacheable(value = "applications", key = "'all'")
     public List<Application> getAllApplications() {
         log.info("从数据库查询所有申请单（缓存未命中）");
@@ -82,10 +76,6 @@ public class ApplicationService {
     }
 
     // ================== 智能找房算法 ==================
-
-    /**
-     * 查找最匹配的空房
-     */
     private House findBestMatchHouse(BigDecimal reqArea, Integer userScore) {
         QueryWrapper<House> houseQuery = new QueryWrapper<>();
         houseQuery.eq("status", 0)
@@ -133,7 +123,6 @@ public class ApplicationService {
         resident.setFamilySize(application.getFamilySize());
         resident.setScore(application.getScore());
         residentMapper.insert(resident);
-        // 解密以供后续使用（如生成分配单）
         resident.setOwnerName(application.getApplicantName());
         resident.setDepartment(application.getDepartment());
 
@@ -393,7 +382,7 @@ public class ApplicationService {
         if (!today.equals(lastDay)) {
             log.info("今日 ({}) 不是本月最后一天 ({}), 跳过分房活动", today, lastDay);
             return;
-        }
+        }//分布式锁
         distributedLockUtil.executeWithLock("lock:monthlyAllocation", 5, 120, () -> {
             String result = allocatePendingApplications();
             log.info("月底分房活动结果：\n{}", result);
@@ -415,11 +404,6 @@ public class ApplicationService {
 
     // ================== 6.5 多线程并行批量分房 ==================
 
-    /**
-     * 多线程并行批量分房
-     * 每个申请在独立线程中处理，各自拥有独立事务，FOR UPDATE 行锁防止重复分配
-     * 加分项说明：使用线程池 + CompletableFuture 实现并行分配，TransactionTemplate 保障事务隔离
-     */
     @CacheEvict(value = {"applications", "houses", "residents", "bills"}, allEntries = true)
     public String allocatePendingApplications() {
         List<Application> queue = getAllocationQueue();

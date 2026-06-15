@@ -55,8 +55,6 @@ public class HouseService {
         return houseMapper.selectById(houseNo);
     }
 
-    // ================== 住房标准管理 ==================
-
     @Cacheable(value = "standards", key = "'all'")
     public List<HouseStandard> getAllStandards() {
         return houseStandardMapper.selectList(

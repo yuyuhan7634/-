@@ -4,8 +4,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-@Slf4j
-@RestControllerAdvice
+@Slf4j//用来自动生成日志对象。
+@RestControllerAdvice//是 Spring Boot 的全局异常处理注解
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(RuntimeException.class)
@@ -20,3 +20,4 @@ public class GlobalExceptionHandler {
         return Result.error("系统内部错误：" + e.getMessage());
     }
 }
+

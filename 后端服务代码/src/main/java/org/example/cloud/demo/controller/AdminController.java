@@ -12,23 +12,20 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/admin")
+@RequestMapping("/admin")//统一前缀
 public class AdminController {
 
-    @Autowired
+    @Autowired//自动注入service对象
     private HouseService houseService;
 
     @Autowired
     private StatisticsService statisticsService;
-
     // ================== 1. 综合统计表接口 ==================
-
     @GetMapping("/statistics")
     public Result<Map<String, Object>> getStatistics() {
         Map<String, Object> stats = statisticsService.generateStatistics();
         return Result.success("统计数据获取成功", stats);
     }
-
     // ================== 2. 阈值分数查询 ==================
 
     @GetMapping("/threshold")
@@ -36,9 +33,7 @@ public class AdminController {
         List<HouseStandard> list = houseService.getAllStandards();
         return Result.success("阈值查询成功", list);
     }
-
     // ================== 3. 房源详情查询 ==================
-
     @GetMapping("/house-info")
     public Result<House> getHouseInfo(@RequestParam String houseNo) {
         House house = houseService.getHouseByNo(houseNo);
@@ -47,9 +42,7 @@ public class AdminController {
         }
         return Result.success("房源详情查询成功", house);
     }
-
     // ================== 4. 住房条件查询 ==================
-
     @GetMapping("/housing-conditions")
     public Result<List<HouseStandard>> getHousingConditions(
             @RequestParam(required = false) BigDecimal minArea,
@@ -57,9 +50,7 @@ public class AdminController {
         List<HouseStandard> standards = houseService.getStandardsByAreaRange(minArea, maxArea);
         return Result.success("住房条件查询成功", standards);
     }
-
     // ================== 5. 修改住房标准 ==================
-
     @PostMapping("/updateStandard")
     public Result<String> updateStandard(@RequestParam BigDecimal area, @RequestParam Integer minScore) {
         HouseStandard standard = houseService.getStandardByArea(area);
@@ -70,9 +61,7 @@ public class AdminController {
         houseService.updateStandard(standard);
         return Result.success("住房标准更新成功！面积 " + area + " ㎡ 的最低分数已调整为: " + minScore + " 分");
     }
-
     // ================== 6. 租金调整接口 ==================
-
     @PostMapping("/updateRent")
     public Result<String> updateHouseRent(@RequestParam String houseNo, @RequestParam BigDecimal newRent) {
         House house = houseService.getHouseByNo(houseNo);
@@ -83,9 +72,7 @@ public class AdminController {
         houseService.updateHouse(house);
         return Result.success("参数更新成功！房号 [" + houseNo + "] 的每平米租金已调整为: " + newRent);
     }
-
     // ================== 7. 房屋增删改接口 ==================
-
     @PostMapping("/addHouse")
     public Result<String> addHouse(@RequestParam String houseNo,
                                    @RequestParam BigDecimal area,

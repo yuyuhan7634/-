@@ -15,10 +15,8 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
-/**
- * 统计报表服务
- * 从 ApplicationService 拆分出来，专门负责数据统计，降低单体 Service 的复杂度
- */
+//统计报表服务 从 ApplicationService 拆分出来，专门负责数据统计，降低单体 Service 的复杂度
+ 
 @Service
 public class StatisticsService {
 

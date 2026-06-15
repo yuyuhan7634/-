@@ -8,10 +8,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/**
- * Redisson 分布式锁配置
- * 加分项说明：使用 Redisson 实现分布式锁，确保月底分房活动的互斥执行
- */
+
 @Configuration
 @ConditionalOnProperty(name = "app.redis.enabled", havingValue = "true")
 public class RedissonConfig {

@@ -10,14 +10,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Supplier;
 
-/**
- * 分布式锁工具类
- *
- * 当 Redis 可用时使用 Redisson 分布式锁；
- * 当 Redis 不可用时（调试模式），回退为 JVM 本地锁（synchronized）。
- *
- * 加分项说明：分布式锁确保月底自动分房活动在多实例部署下的互斥执行
- */
 @Slf4j
 @Component
 public class DistributedLockUtil {

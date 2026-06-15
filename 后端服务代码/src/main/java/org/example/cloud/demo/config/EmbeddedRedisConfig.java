@@ -14,7 +14,7 @@ public class EmbeddedRedisConfig {
 
     private RedisServer redisServer;
 
-    @PostConstruct
+    @PostConstruct//项目启动时自动调用startRedis方法
     public void startRedis() {
         try {
             redisServer = new RedisServer(6379);
@@ -26,7 +26,7 @@ public class EmbeddedRedisConfig {
         }
     }
 
-    @PreDestroy
+    @PreDestroy//关闭前自动安全停止
     public void stopRedis() {
         if (redisServer != null) {
             try {

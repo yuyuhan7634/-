@@ -19,19 +19,12 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 
 import java.time.Duration;
 
-/**
- * Redis 缓存配置类
- * 加分项说明：使用 Redis 缓存查询结果，提升系统响应速度
- */
 @Configuration
 @ConditionalOnProperty(name = "app.redis.enabled", havingValue = "true")
-@EnableCaching
+@EnableCaching//表示开启缓存功能
 public class RedisConfig {
 
-    /**
-     * 配置 RedisTemplate，使用 Jackson 序列化
-     */
-    @Bean
+    @Bean//配置 RedisTemplate工具类
     public RedisTemplate<String, Object> redisTemplate(RedisConnectionFactory factory) {
         RedisTemplate<String, Object> template = new RedisTemplate<>();
         template.setConnectionFactory(factory);
@@ -59,9 +52,8 @@ public class RedisConfig {
         return template;
     }
 
-    /**
-     * 缓存管理器，默认缓存 TTL 为 30 分钟
-     */
+    //缓存管理器，默认缓存 TTL 为 30 分钟
+     
     @Bean
     public RedisCacheManager cacheManager(RedisConnectionFactory factory) {
         Jackson2JsonRedisSerializer<Object> jacksonSerializer = new Jackson2JsonRedisSerializer<>(Object.class);
@@ -72,7 +64,7 @@ public class RedisConfig {
         jacksonSerializer.setObjectMapper(om);
 
         RedisCacheConfiguration config = RedisCacheConfiguration.defaultCacheConfig()
-                .entryTtl(Duration.ofMinutes(30))  // 缓存 30 分钟
+                .entryTtl(Duration.ofMinutes(30))  
                 .serializeKeysWith(RedisSerializationContext.SerializationPair.fromSerializer(new StringRedisSerializer()))
                 .serializeValuesWith(RedisSerializationContext.SerializationPair.fromSerializer(jacksonSerializer))
                 .disableCachingNullValues();

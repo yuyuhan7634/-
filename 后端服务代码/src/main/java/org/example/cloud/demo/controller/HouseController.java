@@ -14,9 +14,7 @@ public class HouseController {
 
     @Autowired
     private HouseService houseService;
-
     // ================== 房屋管理 ==================
-
     @GetMapping("/list")
     public Result<List<House>> list() {
         return Result.success(houseService.getAllHouses());
@@ -35,8 +33,6 @@ public class HouseController {
         }
         return Result.success(house);
     }
-
-    // ================== 住房标准管理 ==================
 
     @GetMapping("/standard/list")
     public Result<List<HouseStandard>> standardList() {

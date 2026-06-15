@@ -8,13 +8,7 @@ import org.springframework.stereotype.Component;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
-/**
- * AES 对称加密工具类
- * 用于加密住户敏感信息（姓名、部门等），写入数据库前加密，读取后解密。
- *
- * 加分项说明：使用 AES-128 对称加密，保护住户隐私数据。
- * 密钥实际部署时从环境变量或配置中心获取。
- */
+// AES 对称加密工具类用于加密住户敏感信息（姓名、部门等），写入数据库前加密，读取后解密。
 @Slf4j
 @Component
 public class AesUtil {
@@ -26,7 +20,6 @@ public class AesUtil {
         aes = SecureUtil.aes(SECRET_KEY.getBytes(StandardCharsets.UTF_8));
     }
 
-    /** 加密 → Base64 编码 */
     public static String encrypt(String plainText) {
         if (plainText == null || plainText.isEmpty()) return plainText;
         try {

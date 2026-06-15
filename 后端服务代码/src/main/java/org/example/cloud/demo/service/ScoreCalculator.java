@@ -1,9 +1,7 @@
 package org.example.cloud.demo.service;
 
-/**
- * 住房分数计算工具
- * 职称基础分 + 家庭人口加成，供 ApplicationService 和 ResidentService 共用
- */
+//住房分数计算工具职称基础分 + 家庭人口加成，供 ApplicationService 和 ResidentService 共用
+
 public final class ScoreCalculator {
 
     private ScoreCalculator() {}

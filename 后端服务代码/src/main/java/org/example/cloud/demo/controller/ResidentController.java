@@ -8,20 +8,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-@RestController
+@RestController//表明这个类是接口控制器
 @RequestMapping("/resident")
 public class ResidentController {
-
     @Autowired
     private ResidentService residentService;
-
-    // ================== 住户管理 ==================
-
     @GetMapping("/list")
     public Result<List<Resident>> list() {
         return Result.success(residentService.getAllResidents());
     }
-
     @PostMapping("/updateInfo")
     public Result<Resident> updateInfo(@RequestParam String ownerName,
                                        @RequestParam(required = false) String department,
@@ -30,8 +25,6 @@ public class ResidentController {
         Resident updated = residentService.updateResidentInfo(ownerName, department, title, familySize);
         return Result.success("个人信息更新成功！住房分数已重新计算为: " + updated.getScore() + " 分", updated);
     }
-
-    // ================== 房租账单管理 ==================
 
     @GetMapping("/bill/list")
     public Result<List<RentBill>> billList() {
